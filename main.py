@@ -5,6 +5,7 @@ from sqlalchemy import create_engine, text, Column, String, Integer
 from sqlalchemy.orm import DeclarativeBase, Query, sessionmaker
 from pydantic import BaseModel, Field, EmailStr, field_validator, ConfigDict, computed_field
 from fastapi import Depends, FastAPI, HTTPException, Path, Query
+from fastapi.middleware.cors import CORSMiddleware
 
 # load environment variables from .env file
 load_dotenv()
@@ -104,6 +105,13 @@ app = FastAPI(
     title="Student Records API",
     version="1.0.0",
     description="A simple API to manage student records",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins
+    allow_credentials=True,
+    allow_methods=["*"],  # Allow all methods
+    allow_headers=["*"],  # Allow all headers
 )
 
 # ---------- Routes ----------  
